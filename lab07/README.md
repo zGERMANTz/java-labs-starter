@@ -2,14 +2,35 @@
 
 Условие: [`assignments/lab07-stream-api.md`](../assignments/lab07-stream-api.md).
 
-Из корня репозитория запустите:
+Профиль: **09.03.01 «Информатика и вычислительная техника», Инженерия систем искусственного интеллекта**.
+
+## Состав реализации
+
+### Подготовительная часть
+- `StringPipeline.normalizeAndSort(List<String>)` — последовательный stream-конвейер: фильтрация пустых строк, приведение к верхнему регистру (`Locale.ROOT`), сортировка по длине и затем по алфавиту без изменения входного списка.
+
+### Обязательная часть (вариант ИИ)
+- `SampleStatus` и `DataSample` — автономная неизменяемая модель наблюдения (`id`, `label`, `source`, `featureCount`, `status`) внутри `lab07`.
+- `DataAnalytics` — последовательный Stream API без циклов, без внешней мутации и без `parallelStream`:
+  - `filterByStatus` — фильтрация по `SampleStatus`;
+  - `normalizedSortedLabels` — нормализация меток (`strip`, `toLowerCase(Locale.ROOT)`), уникальность (`distinct`) и сортировка (`sorted`);
+  - `countBySource` — подсчёт числа наблюдений по источнику через `Collectors.groupingBy` + `LinkedHashMap::new` + `Collectors.counting()`;
+  - `findMaxFeatureSample` — поиск наблюдения с максимальным `featureCount` с возвратом `Optional<DataSample>`;
+  - `sortByFeatureCountAndLabel` — новый список, отсортированный по `featureCount`, нормализованной `label` и `id`.
+
+### Дополнительная часть
+- `DataAnalytics.averageFeatureCountBySource` — среднее число признаков по источникам через `Collectors.groupingBy` + `LinkedHashMap::new` + `Collectors.averagingInt`.
+
+## Запуск тестов
+
+Из корня репозитория:
 
 ```bash
 ./mvnw -pl lab07 test
 ```
 
-Windows PowerShell: `.\\mvnw.cmd -pl lab07 test`.
+Windows PowerShell:
 
-Основной код размещайте в `src/main/java/edu/course/lab07/`, тесты — в `src/test/java/edu/course/lab07/`. В начале каждого Java-файла укажите `package edu.course.lab07;`.
-
-Модуль независим от остальных лабораторных. Если нужны модели из предыдущей работы, перенесите и при необходимости адаптируйте только нужные классы в этот модуль. Начальная успешная сборка не является выполнением задания: создайте реализацию и собственные тесты по условию.
+```powershell
+.\mvnw.cmd -pl lab07 test
+```
